@@ -11,7 +11,7 @@
 - **Windows**：`%USERPROFILE%\.cursor\skills\image-processing\`
 - **macOS / Linux**：`~/.cursor/skills/image-processing/`
 
-即：把当前项目里的 `image-processing` 文件夹复制到上述路径，使目录结构为：
+即：把当前项目里的 `image-processing`（或本仓库中的 `skill-image-processing-python`）文件夹复制到上述路径，使目录结构类似于：
 
 ```
 .cursor/skills/image-processing/
@@ -19,8 +19,9 @@
 ├── README.md
 ├── requirements.txt
 └── scripts/
-    ├── image_tool.py
-    └── setup_env.ps1   # Windows 环境检查与安装 Python/pip/Pillow
+    ├── image_tool.py            # 通用批量图片处理入口
+    ├── crop_avatars_online.py   # 调用百度人脸识别裁剪人物头像
+    └── setup_env.ps1            # Windows 环境检查与安装 Python/pip/Pillow
 ```
 
 ### 2. 环境准备（Python / pip / Pillow）
@@ -98,3 +99,16 @@ python scripts/crop_avatars_online.py --input images --output avatars --size 512
 ```
 
 会递归扫描 `images` 下的图片，识别出人脸后裁出头像，并统一输出到 `avatars` 目录。
+
+### 在百度人脸识别中创建应用并获取 Key（简要步骤）
+
+1. 打开浏览器进入百度智能云官网，登录账号后进入控制台。  
+2. 在产品列表中找到 **「智能视觉」→「人脸识别」**，首次使用按提示**开通服务**。  
+3. 进入人脸识别控制台后，切到 **「应用列表」/「创建应用」** 页面，点击「创建应用」。  
+4. 填写应用名称（随便起）、选择业务场景（通用即可），提交后在列表中找到刚创建的应用。  
+5. 点击该应用右侧的「查看」或「详情」，在详情页可以看到：  
+   - **API Key**  
+   - **Secret Key**  
+6. 复制这两个值：  
+   - 要么填入 `crop_avatars_online.py` 顶部的 `BAIDU_API_KEY`、`BAIDU_SECRET_KEY`；  
+   - 要么在系统里用 `setx BAIDU_API_KEY "你的APIKey"` / `setx BAIDU_SECRET_KEY "你的SecretKey"` 配置为环境变量。
