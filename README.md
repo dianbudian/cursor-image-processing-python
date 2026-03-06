@@ -77,9 +77,24 @@ python scripts/image_tool.py watermark --help
 | `filter` | 滤镜（灰度/模糊/锐化/轮廓/浮雕） |
 | `crop-equal` | 横向或纵向等分裁剪 |
 | `crop` | 居中裁剪为固定宽高（封面/头像） |
+| `crop-avatars-online` | 使用百度智能云人脸识别，自动裁剪人物「肩部以上」头像 |
 | `rotate` | 批量旋转 90/180/270° |
 | `list` | 列出图片尺寸、格式、文件大小 |
 | `rename index` | 按序号重命名（01、02…） |
 | `rename replace` | 文件名关键字替换 |
 
 除 `rename`/`list` 外，**输入均可为单张图片或目录**。详细用法与常见场景见 `SKILL.md`。
+
+## AI 人像识别裁剪头像（crop-avatars-online）
+
+- **功能**：调用百度智能云【人脸检测】在线模型，批量识别人像并裁剪为「肩部以上头像」，适合从合影或人物照片中自动生成头像。  
+- **Key 配置方式（二选一）**：
+  - 在 `@.cursor/skills/skill-image-processing-python/scripts/crop_avatars_online.py` 顶部直接填写 `BAIDU_API_KEY`、`BAIDU_SECRET_KEY`；
+  - 或在系统中设置环境变量 `BAIDU_API_KEY`、`BAIDU_SECRET_KEY`（推荐多人协作/多机器场景）。  
+- **示例命令（在项目根目录）**：
+
+```bash
+python scripts/crop_avatars_online.py --input images --output avatars --size 512
+```
+
+会递归扫描 `images` 下的图片，识别出人脸后裁出头像，并统一输出到 `avatars` 目录。
